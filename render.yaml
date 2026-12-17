@@ -7,6 +7,8 @@ services:
     startCommand: cd backend && .venv/bin/gunicorn --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT --chdir src core.wsgi:application
     healthCheckPath: /api/health/
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DEBUG
