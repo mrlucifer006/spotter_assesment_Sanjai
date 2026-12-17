@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: spotter-weather-routing-api
+    runtime: python
+    plan: free
+    buildCommand: cd backend && pip install uv && uv sync --frozen
+    startCommand: cd backend && .venv/bin/gunicorn --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT --chdir src core.wsgi:application
+    healthCheckPath: /api/health/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://your-frontend.vercel.app"
+      - key: OSRM_BASE_URL
+        value: "https://router.project-osrm.org"
+      - key: WEATHER_BASE_URL
+        value: "https://api.open-meteo.com/v1"
+      - key: GEOCODING_BASE_URL
+        value: "https://geocoding-api.open-meteo.com/v1"
+      - key: NOMINATIM_BASE_URL
+        value: "https://nominatim.openstreetmap.org"
+      - key: NOMINATIM_USER_AGENT
+        value: "SpotterWeatherTruckRouting/1.0 (https://github.com/spotter-routing)"

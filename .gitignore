@@ -23,5 +23,13 @@ dist-ssr
 *.sln
 *.sw?
 
+.env
 *.env
 .venv
+db.sqlite3
+backend/src/db.sqlite3
+__pycache__/
+*.py[cod]
+
+VIDEO_SCRIPT.md
+fs-assessment-spotter.pdf
