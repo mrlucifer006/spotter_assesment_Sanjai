@@ -75,6 +75,11 @@ CORS_ALLOWED_ORIGINS = [
     if o.strip()
 ]
 
+# Allow Vercel preview deployments (per-deployment URLs) of this project.
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://spotter-assesment-sanjai-[a-z0-9-]+\.vercel\.app$",
+]
+
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
